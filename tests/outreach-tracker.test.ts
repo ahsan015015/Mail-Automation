@@ -58,6 +58,20 @@ describe('outreach tracker (docs/)', () => {
     expect(doc().querySelectorAll('#sidebar-projects .side-project')).toHaveLength(3)
   })
 
+  it('counts mails sent once (no double counting of the sent status)', () => {
+    const project = tracker.store.get().projects[0]
+    const stats = tracker.store.projectStats(project)
+    const notPending = project.entries.filter((e: any) => e.status !== 'pending').length
+    expect(stats.total).toBe(project.entries.length)
+    expect(stats.sent).toBe(notPending)
+    expect(stats.sent + stats.pending).toBe(stats.total)
+
+    const all = tracker.store.get().projects.flatMap((p: any) => p.entries)
+    const global = tracker.store.globalStats()
+    expect(global.sent).toBe(all.filter((e: any) => e.status !== 'pending').length)
+    expect(global.pending).toBe(all.filter((e: any) => e.status === 'pending').length)
+  })
+
   it('lists projects as cards and opens a project detail page', () => {
     go('#/projects')
     expect(doc().querySelectorAll('.project-card')).toHaveLength(3)

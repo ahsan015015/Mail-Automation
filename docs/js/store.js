@@ -391,17 +391,33 @@
   /* --------------------------------------------------------------- statistics */
 
   function entryStats(entries) {
-    const out = { total: entries.length, pending: 0, sent: 0, replied: 0, followup: 0, closed: 0, bounced: 0, due: 0, overdue: 0 };
+    // `sent` means "it left the outbox", so status === 'sent' must not be
+    // counted twice (once per status bucket, once as a sent mail).
+    const buckets = { pending: 0, replied: 0, followup: 0, closed: 0, bounced: 0, sentOnly: 0 };
+    let due = 0;
+    let overdue = 0;
     entries.forEach((entry) => {
-      if (out[entry.status] != null) out[entry.status] += 1;
-      if (entry.status !== 'pending') out.sent += 1;
+      if (entry.status === 'sent') buckets.sentOnly += 1;
+      else if (buckets[entry.status] != null) buckets[entry.status] += 1;
       const days = entry.followUpOn ? U.daysFromToday(entry.followUpOn) : NaN;
       const open = entry.status === 'sent' || entry.status === 'followup';
       if (open && !isNaN(days)) {
-        if (days < 0) out.overdue += 1;
-        if (days <= 0) out.due += 1;
+        if (days < 0) overdue += 1;
+        if (days <= 0) due += 1;
       }
     });
+    const out = {
+      total: entries.length,
+      pending: buckets.pending,
+      sent: entries.length - buckets.pending,
+      sentStatus: buckets.sentOnly,
+      replied: buckets.replied,
+      followup: buckets.followup,
+      closed: buckets.closed,
+      bounced: buckets.bounced,
+      due,
+      overdue,
+    };
     out.awaiting = out.sent - out.replied - out.closed - out.bounced;
     if (out.awaiting < 0) out.awaiting = 0;
     out.replyRate = out.sent ? Math.round((out.replied / out.sent) * 100) : 0;
