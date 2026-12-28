@@ -175,8 +175,14 @@ A second, much smaller product lives in [`docs/`](docs/): a personal **mail log 
 answers three questions — *which project did I mail for, what did I send, and where is a mail still
 pending* — and it needs no server, no build step and no account.
 
-**Live:** <https://ahsan015015.github.io/Mail-Automation/> · **Locally:** `npx serve docs` (or just
-open `docs/index.html` directly).
+**Live:** <https://ahsan015015.github.io/Mail-Automation/docs/> · **Locally:** `npx serve docs` (or
+just open `docs/index.html` directly).
+
+> The Pages site in this repo is published from the repository root (that is also where the Node
+> app's Vite dev entry lives). To serve the tracker from the clean repo URL instead, set
+> **Settings → Pages → Source** to `Deploy from a branch` · branch `main` · folder **`/docs`** — the
+> app then lives at <https://ahsan015015.github.io/Mail-Automation/> and every relative path keeps
+> working, because it is a single static page with hash routing.
 
 | Screen | What it does |
 | --- | --- |
