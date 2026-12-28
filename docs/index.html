@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Outreach Tracker — mail log for every project</title>
+    <meta
+      name="description"
+      content="Track who you mailed for every project, what you sent, where you are still pending, and keep personal notes — with CSV import and export. Runs fully in your browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2.5' fill='none' stroke='%23dfe3ff' stroke-width='2'/%3E%3Cpath d='m7.8 11 8.2 6 8.2-6' fill='none' stroke='%23dfe3ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#/overview">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.6" y="5" width="18.8" height="14" rx="2.6" />
+              <path d="m3.6 7.2 8.4 6 8.4-6" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Outreach Tracker</span>
+            <span class="brand-sub">mail log for every project</span>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a class="nav-link" href="#/overview" data-route="overview">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" /></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#/projects" data-route="projects">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2c.6 0 1.2.25 1.6.7l1 1.1h7.2A2.5 2.5 0 0 1 21 9.3v7.2A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" /></svg>
+            <span>Projects</span>
+            <span class="nav-count" id="nav-projects">0</span>
+          </a>
+          <a class="nav-link" href="#/outreach" data-route="outreach">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.5 3.5-8.8 17.2-2.4-6.6-6.6-2.4z" /><path d="M21.5 3.5 10.3 14.1" /></svg>
+            <span>All mails</span>
+            <span class="nav-count" id="nav-entries">0</span>
+          </a>
+          <a class="nav-link" href="#/data" data-route="data">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3" /><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13" /><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" /></svg>
+            <span>Data &amp; backup</span>
+          </a>
+        </nav>
+
+        <div class="nav-label">Lists</div>
+        <div class="nav" id="sidebar-lists"></div>
+
+        <div class="nav-label">
+          <span>Projects</span>
+          <button class="icon-btn" type="button" data-action="new-project" title="New project" aria-label="New project">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div class="side-projects" id="sidebar-projects"></div>
+
+        <div class="side-footer">
+          <div class="storage-note" id="storage-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="flex: none; margin-top: 1px"><path d="M12 3 4.5 6v6c0 4.4 3.1 8.2 7.5 9.4 4.4-1.2 7.5-5 7.5-9.4V6z" /></svg>
+            <span><strong>Saved in this browser.</strong> Use <a href="#/data">Data &amp; backup</a> to export a copy.</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="scrim" id="scrim" data-action="close-nav"></div>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="icon-btn hamburger" type="button" data-action="open-nav" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="page-title">Overview</h1>
+            <p id="page-sub">Everything you mailed, in one place</p>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box" title="Search projects, mails, notes">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m16.2 16.2 4.3 4.3" /></svg>
+              <input id="global-search" type="search" placeholder="Search mails…" autocomplete="off" />
+            </label>
+            <button class="btn btn-primary" type="button" data-action="new-project">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              <span>New project</span>
+            </button>
+            <button class="icon-btn" type="button" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="view" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+    <script src="./js/util.js"></script>
+    <script src="./js/csv.js"></script>
+    <script src="./js/store.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

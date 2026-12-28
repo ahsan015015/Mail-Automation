@@ -6,6 +6,12 @@ campaigns, tracked sending and live analytics — in one Node process with one S
 No Redis, no Postgres, no queue workers, no third-party trackers. Point it at your own SMTP relay,
 or run it with the built-in mail catcher and it works end to end with zero credentials.
 
+> **Also in this repo:** [`docs/`](docs/) is **Outreach Tracker** — a zero-install, single-page mail
+> log per project (who you mailed, what you sent, what is still pending, personal notes, CSV
+> import/export). It is plain HTML/CSS/JS, runs entirely in the browser and is published with
+> GitHub Pages at <https://ahsan015015.github.io/Mail-Automation/>. Jump to
+> [Outreach Tracker](#outreach-tracker-static-app-in-docs).
+
 ---
 
 ## Try it in 30 seconds
@@ -162,6 +168,52 @@ GET|DELETE /api/mailbox(±/:id) · GET /api/mailbox/:id/raw · POST /api/mailbox
 GET|POST /api/engine/tick · GET /api/engine
 GET  /t/o/:token · GET /t/c/:token · GET|POST /t/u/:token · GET|POST /t/p/:token · GET|POST /t/lists/:token
 ```
+
+## Outreach Tracker (static app in `docs/`)
+
+A second, much smaller product lives in [`docs/`](docs/): a personal **mail log per project**. It
+answers three questions — *which project did I mail for, what did I send, and where is a mail still
+pending* — and it needs no server, no build step and no account.
+
+**Live:** <https://ahsan015015.github.io/Mail-Automation/> · **Locally:** `npx serve docs` (or just
+open `docs/index.html` directly).
+
+| Screen | What it does |
+| --- | --- |
+| **Overview** | Mails sent / still to send / replied / follow-ups due, "needs attention" list with one-click *Mark sent* or *Follow-up*, per-project progress and recent activity |
+| **Projects** | Cards with cover image, title, list chip, status and counters; search, filter by list/status, sort by activity, pending count or name |
+| **Project detail** | Hero with image, editable status and list, project link, tags; **personal notes** (autosaved); the mail table (organization, contact, email, what you sent, sent date, status, follow-up date, notes) with per-project CSV import/export |
+| **All mails** | Every mail across projects in one table — search, filter by project/list/status/"follow-up due", multi-select bulk status change, export |
+| **Data & backup** | JSON backup + restore, export everything as CSV, CSV template, list management, storage usage, demo data, delete everything |
+
+How it works:
+
+* **Statuses** — `To send` (a draft you still owe), `Sent`, `Replied`, `Follow-up` (needs a nudge),
+  `No reply` (closed) and `Bounced`. Changing a status away from *To send* stamps today as the sent
+  date; a follow-up date in the past is flagged as overdue everywhere.
+* **Projects** carry a title, cover image (URL or an uploaded file, resized to 900 px in-browser),
+  project link, list, tags, project status and a free-form personal-notes field.
+* **CSV import** sniffs the delimiter (`,` `;` tab), maps columns automatically (project, company,
+  contact, email, subject, status, sent date, follow-up, notes — common header names are recognised),
+  lets you remap anything before importing, and can create projects named in the `Project` column.
+  Import into one project from its page, or across projects from *All mails*.
+* **Storage** is `localStorage` — nothing leaves the device, and the app also works from `file://`.
+  Use *Data & backup → Download JSON* before clearing browser data or switching machines.
+
+```
+docs/
+├─ index.html            shell: sidebar, topbar, #view, modal + toast roots
+├─ css/styles.css        design tokens (light/dark), layout, components, print styles
+└─ js/
+   ├─ util.js            ids, escaping, date parsing/formatting, toasts, downloads
+   ├─ csv.js             RFC-ish CSV parser/builder with delimiter sniffing
+   ├─ store.js           schema, localStorage persistence, CRUD, stats, demo seed
+   └─ app.js             hash router, five views, modals, CSV import mapping UI
+```
+
+`tests/outreach-tracker.test.ts` loads the real `docs/index.html` and scripts into happy-dom and
+drives boot → project → mail → CSV import → backup round-trip, so the static app cannot silently
+break.
 
 ## Tests
 
