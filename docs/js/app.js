@@ -411,7 +411,7 @@
           .join('') +
         '</tbody></table></div>'
       : emptyBox('mail', 'No mails logged', 'Add your first mail inside a project — or import a CSV file.',
-          '<div class="row"><button class="btn btn-secondary btn-sm" data-action="import-csv">' + icon('upload', 14) + ' Import CSV</button></div>');
+          '<div class="row"><button class="btn btn-sm" data-action="import-csv">' + icon('upload', 14) + ' Import CSV</button></div>');
 
     return (
       '<div class="stack">' +
